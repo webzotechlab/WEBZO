@@ -1,3 +1,6 @@
+# Webzo Tech Lab - https://webzo.co.in
 User-agent: *
 Allow: /
+Disallow: /_build/
+
 Sitemap: https://webzo.co.in/sitemap.xml
