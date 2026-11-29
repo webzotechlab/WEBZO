@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://webzo.co.in/sitemap.xml
