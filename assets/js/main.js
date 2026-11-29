@@ -194,6 +194,20 @@
   // 4f. Landscape parallax: each [data-depth] layer of the hero illustration shifts with
   //     scroll (and a little with the pointer). One rAF per frame, transform only, and it
   //     stops working once the hero has scrolled out of view.
+  // Home hero: the floating UI cards tilt in 3D with the pointer, over the WebGL scene.
+  const tiltEl = $('.hero__visual');
+  if (tiltEl && finePointer && !reduceMotion) {
+    let tiltRaf = 0, rx = 0, ry = 0;
+    window.addEventListener('pointermove', (e) => {
+      ry = ((e.clientX / window.innerWidth) * 2 - 1) * 7;
+      rx = -((e.clientY / window.innerHeight) * 2 - 1) * 5;
+      if (!tiltRaf) tiltRaf = requestAnimationFrame(() => {
+        tiltRaf = 0;
+        if (window.scrollY < 900) tiltEl.style.transform = `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      });
+    }, { passive: true });
+  }
+
   const depthLayers = $$('.scape [data-depth]');
   if (depthLayers.length && !reduceMotion) {
     const scapeHost = depthLayers[0].closest('.hero, .page-hero') || document.body;

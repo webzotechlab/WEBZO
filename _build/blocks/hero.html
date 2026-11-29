@@ -1,6 +1,6 @@
 <section class="hero" aria-labelledby="hero-title">
       <div class="hero__bg" aria-hidden="true"></div>
-      {{scape}}
+      <div class="scene" data-scene aria-hidden="true"></div>
       <div class="hero__inner wrap">
         <div class="hero__copy">
           <p class="hero__kicker"><span class="pulse-dot" aria-hidden="true"></span> Remote-first software engineering studio, India</p>
@@ -16,85 +16,8 @@
           <dl class="metrics" id="hero-metrics" aria-label="Key figures"></dl>
         </div>
 
-        <!-- Animated orbital graphic: inline SVG, animated with CSS transform/opacity only. -->
+        <!-- The WEBZO ring floats in the 3D scene behind these cards (assets/js/scene.js). -->
         <div class="hero__visual" aria-hidden="true">
-          <svg class="orbit" viewBox="0 0 560 560">
-            <defs>
-              <radialGradient id="g-core" cx="50%" cy="50%" r="50%">
-                <stop offset="0" stop-color="#00D8E8" stop-opacity=".35"/>
-                <stop offset="1" stop-color="#00D8E8" stop-opacity="0"/>
-              </radialGradient>
-              <radialGradient id="g-halo" cx="50%" cy="50%" r="50%">
-                <stop offset="0" stop-color="#00D8E8" stop-opacity=".9"/>
-                <stop offset=".35" stop-color="#00D8E8" stop-opacity=".25"/>
-                <stop offset="1" stop-color="#00D8E8" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="g-path" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#00D8E8" stop-opacity=".05"/>
-                <stop offset=".5" stop-color="#00D8E8" stop-opacity=".6"/>
-                <stop offset="1" stop-color="#00D8E8" stop-opacity=".05"/>
-              </linearGradient>
-              <pattern id="g-dots" width="20" height="20" patternUnits="userSpaceOnUse">
-                <circle cx="1" cy="1" r="1" fill="#94A3B8" fill-opacity=".18"/>
-              </pattern>
-              <mask id="m-fade"><circle cx="280" cy="280" r="280" fill="url(#g-core-mask)"/></mask>
-              <radialGradient id="g-core-mask"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
-            </defs>
-
-            <rect width="560" height="560" fill="url(#g-dots)" mask="url(#m-fade)"/>
-            <circle cx="280" cy="280" r="210" fill="url(#g-core)"/>
-
-            <!-- outer guide orbits -->
-            <circle cx="280" cy="280" r="262" fill="none" stroke="#94A3B8" stroke-opacity=".12" stroke-dasharray="2 8"/>
-            <circle cx="280" cy="280" r="134" fill="none" stroke="#94A3B8" stroke-opacity=".14"/>
-            <ellipse cx="280" cy="280" rx="262" ry="92" fill="none" stroke="#00D8E8" stroke-opacity=".16" transform="rotate(-24 280 280)"/>
-            <ellipse cx="280" cy="280" rx="262" ry="92" fill="none" stroke="#00D8E8" stroke-opacity=".1" transform="rotate(32 280 280)"/>
-
-            <!-- glowing data paths to satellites -->
-            <g stroke="url(#g-path)" stroke-width="1.5" fill="none">
-              <path d="M280 280 L 96 132"/>
-              <path d="M280 280 L 470 168"/>
-              <path d="M280 280 L 448 430"/>
-              <path d="M280 280 L 118 438"/>
-            </g>
-            <!-- data packets travelling along the paths (translate only) -->
-            <g fill="#00D8E8">
-              <circle class="packet p1" cx="280" cy="280" r="3"/>
-              <circle class="packet p2" cx="280" cy="280" r="3"/>
-              <circle class="packet p3" cx="280" cy="280" r="3"/>
-              <circle class="packet p4" cx="280" cy="280" r="3"/>
-            </g>
-            <!-- satellites -->
-            <g fill="#FFFFFF" stroke="#00D8E8" stroke-opacity=".6" stroke-width="1.5">
-              <circle cx="96" cy="132" r="9"/><circle cx="470" cy="168" r="9"/>
-              <circle cx="448" cy="430" r="9"/><circle cx="118" cy="438" r="9"/>
-            </g>
-
-            <!-- main WEBZO ring + inner accent node (the logo, large) -->
-            <circle cx="280" cy="280" r="200" fill="none" stroke="#00D8E8" stroke-width="3"/>
-            <circle cx="280" cy="280" r="200" fill="none" stroke="#00D8E8" stroke-width="14" stroke-opacity=".08"/>
-            <g class="core-node">
-              <circle cx="212" cy="226" r="52" fill="url(#g-halo)"/>
-              <circle cx="212" cy="226" r="24" fill="#00D8E8"/>
-            </g>
-
-            <!-- rotating orbit groups -->
-            <g class="spin spin--slow">
-              <circle cx="280" cy="18" r="16" fill="url(#g-halo)"/>
-              <circle cx="280" cy="18" r="5" fill="#111419"/>
-              <circle cx="280" cy="542" r="4" fill="#00D8E8"/>
-            </g>
-            <g class="spin spin--mid">
-              <circle cx="480" cy="280" r="18" fill="url(#g-halo)"/>
-              <circle cx="480" cy="280" r="6.5" fill="#00D8E8"/>
-            </g>
-            <g class="spin spin--rev">
-              <circle cx="280" cy="146" r="12" fill="url(#g-halo)"/>
-              <circle cx="280" cy="146" r="4" fill="#111419"/>
-              <circle cx="414" cy="280" r="3" fill="#00D8E8"/>
-            </g>
-          </svg>
-
           <!-- Floating glass UI badges (illustrative interface vignettes) -->
           <div class="float-card fc-1 glass">
             <span class="fc__label"><i class="dot dot--ok"></i>Deploy · production</span>

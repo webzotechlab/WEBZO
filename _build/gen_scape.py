@@ -1,4 +1,4 @@
-"""Generate the WEBZO "data dunes" illustration blocks (scape, scape_short, footer_waves, cta_waves).
+"""Generate the WEBZO wave bands (footer_waves, cta_waves). The hero scenery is 3D: assets/js/scene.js.
 Run: python3 _build/gen_scape.py   then   python3 _build/build.py
 """
 import math, sys, os
@@ -101,8 +101,6 @@ def cta_waves():
     return f'''<svg class="cta__waves" viewBox="0 0 {2*P} 120" preserveAspectRatio="none" aria-hidden="true"><path d="{f1}" fill="#00D8E8" fill-opacity=".09"/><path d="{c1}" fill="none" stroke="#00B5C4" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="1 7" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'''
 
 blocks = os.path.join(OUT, '_build', 'blocks')
-open(os.path.join(blocks, 'scape.html'), 'w').write(scape('h'))
-open(os.path.join(blocks, 'scape_short.html'), 'w').write(scape('p', short=True))
 open(os.path.join(blocks, 'footer_waves.html'), 'w').write(footer_waves())
 open(os.path.join(blocks, 'cta_waves.html'), 'w').write(cta_waves())
 print('ok')

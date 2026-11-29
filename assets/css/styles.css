@@ -187,7 +187,7 @@ body.menu-open { overflow: hidden; }
 .pulse-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--cyan); animation: ping 2.2s ease-out infinite; }
 
 /* Orbital visual */
-.hero__visual { position: relative; width: 100%; max-width: 580px; aspect-ratio: 1 / 1; justify-self: end; }
+.hero__visual { position: relative; transform-style: preserve-3d; transition: transform .6s var(--ease); will-change: transform; width: 100%; max-width: 580px; aspect-ratio: 1 / 1; justify-self: end; }
 .orbit { width: 100%; height: 100%; overflow: visible; }
 .orbit .spin { transform-box: view-box; transform-origin: 280px 280px; will-change: transform; }
 .spin--slow { animation: spin 48s linear infinite; }
@@ -683,11 +683,10 @@ main, .footer { position: relative; z-index: 1; }
   .footer__inner { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* ---------- 21. Illustrated "data dunes" landscape ----------
-   Original WEBZO motif: soft painted dunes (layered SVG waves) under a pale sky with a
-   faint node constellation, drifting clouds and dotted orbit paths. Every layer moves
-   with transform only: a slow horizontal drift (CSS) inside a scroll/pointer parallax
-   wrapper (main.js, data-depth). Nothing animates under prefers-reduced-motion. */
+/* ---------- 21. Scenery layers, wave bands and reveal ----------
+   Inner page heroes show a still of the 3D lake scene that moves with scroll/pointer
+   parallax (main.js, data-depth). Footer and CTA wave bands drift slowly. Transform and
+   opacity only; nothing animates under prefers-reduced-motion. */
 .hero { padding-bottom: clamp(150px, 16vw, 250px); }
 .hero__inner { position: relative; z-index: 1; }
 .scape { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
@@ -695,35 +694,8 @@ main, .footer { position: relative; z-index: 1; }
 .scape__drift { position: absolute; left: 0; bottom: 0; width: 200%; max-width: none; height: 100%; display: block; will-change: transform; animation: drift 140s linear infinite; }
 .scape__drift--slow { animation-duration: 180s; }
 .scape__drift--rev { animation-duration: 120s; animation-direction: reverse; }
-.scape__layer--far { height: clamp(250px, 35vw, 500px); }
-.scape__layer--far .scape__drift { animation-duration: 200s; }
-.scape__layer--mid { height: clamp(180px, 24vw, 350px); }
-.scape__layer--mid .scape__drift { animation-duration: 150s; animation-direction: reverse; }
-.scape__layer--near { height: clamp(100px, 12vw, 180px); }
-.scape__layer--near .scape__drift { animation-duration: 110s; }
-.scape__nodes circle { animation: twinkle 4s ease-in-out infinite; }
-.scape__nodes circle:nth-child(even) { animation-delay: -2s; }
-.scape__sky { top: 0; height: auto; }
-.scape__net { position: absolute; inset: 0; width: 100%; height: 100%; }
-.twinkle { animation: twinkle 5s ease-in-out infinite; }
-.tw2 { animation-delay: -1.7s; } .tw3 { animation-delay: -3.3s; }
-.scape__cloud { position: absolute; will-change: transform; }
-.scape__cloud svg { width: 100%; height: auto; }
-.scape__cloud--1 { top: 13%; left: 43%; width: clamp(140px, 15vw, 240px); opacity: .95; }
-.scape__cloud--2 { top: 10%; left: 1%; width: clamp(100px, 10vw, 170px); opacity: .8; }
-.scape__cloud--3 { top: 36%; right: 1%; width: clamp(120px, 12vw, 200px); opacity: .9; }
-.scape__float { animation: cloud-drift 34s ease-in-out infinite alternate; }
-.scape__float--b { animation-duration: 42s; animation-delay: -12s; }
-.scape__float--c { animation-duration: 38s; animation-delay: -20s; animation-direction: alternate-reverse; }
 
-/* Shorter landscape for inner page heroes */
-.page-hero:has(.scape) { padding-bottom: clamp(110px, 12vw, 190px); }
 .page-hero .wrap { position: relative; z-index: 1; }
-.scape--short .scape__layer--far { height: clamp(150px, 17vw, 250px); }
-.scape--short .scape__layer--mid { height: clamp(110px, 12vw, 180px); }
-.scape--short .scape__layer--near { height: clamp(64px, 7vw, 110px); }
-.scape--short .scape__cloud--2 { display: none; }
-.scape--short .scape__cloud--3 { top: 20%; }
 
 /* Footer horizon */
 .footer { position: relative; }
@@ -745,15 +717,11 @@ main { padding-bottom: clamp(56px, 7vw, 100px); }
 
 @keyframes drift { to { transform: translate3d(-50%, 0, 0); } }
 @keyframes cloud-drift { from { transform: translate3d(-24px, 0, 0); } to { transform: translate3d(36px, -6px, 0); } }
-@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 
 @media (max-width: 1024px) {
   .hero { padding-bottom: clamp(120px, 22vw, 200px); }
 }
 @media (max-width: 680px) {
-  .scape__cloud--2 { display: none; }
-  .scape__cloud--1 { top: 10%; left: -6%; }
-  .scape__cloud--3 { top: auto; bottom: 34%; right: -8%; }
   .page-index .metrics { padding: 0 12px 14px; }
 }
 
@@ -769,4 +737,18 @@ main { padding-bottom: clamp(56px, 7vw, 100px); }
   .marquee__row { flex-wrap: wrap; width: auto; }
   .marquee__track { flex-wrap: wrap; }
   .marquee__row .marquee__track[aria-hidden="true"], .marquee__row--rev .marquee__track:last-child { display: none; }
+}
+
+/* ---------- 22. 3D nature hero (assets/js/scene.js) ---------- */
+.scene { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: #DCEBEF url("../img/scene-hero.webp") center 62% / cover no-repeat; }
+.scene__canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; }
+.scene.is-live .scene__canvas { opacity: 1; }
+.scene::after { content: ""; position: absolute; inset: auto 0 0; height: 22%; background: linear-gradient(180deg, rgba(246, 248, 251, 0), var(--bg)); }
+.page-hero:has(.scape--photo) { padding-bottom: clamp(120px, 13vw, 210px); }
+.scape__photo { top: -8%; background: #DCEBEF url("../img/scene-band.webp") center bottom / cover no-repeat; }
+.scape--photo::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(180deg, rgba(246, 248, 251, 0), var(--bg)); }
+.scape--photo::before { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: 55%; background: linear-gradient(180deg, rgba(246, 248, 251, .55), rgba(246, 248, 251, 0)); }
+@media (max-width: 700px) {
+  .scene { background-image: url("../img/scene-hero-m.webp"); background-position: center bottom; }
+  .scape__photo { background-position: 30% 80%; }
 }
