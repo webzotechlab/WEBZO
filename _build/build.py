@@ -49,14 +49,14 @@ def expand(text):
                       if os.path.exists(os.path.join(blocks_dir, m.group(1) + '.html')) else m.group(0), text)
     return text
 
-layout = read('layout.html')
+layout = expand(read('layout.html'))
 for key, (out, canon, title, desc) in PAGES.items():
     nav = '\n'.join(f'        <a href="{href}"' + (' class="is-active" aria-current="page"' if k == key else '') + f'>{label}</a>'
                     for k, href, label in NAV)
     html = layout.replace('{{NAV}}', nav).replace('{{CONTENT}}', expand(read('pages', key + '.html')))
     html = html.replace('{{CUR_home}}', ' class="is-active" aria-current="page"' if key == 'index' else '')
     html = (html.replace('{{TITLE}}', esc(title)).replace('{{DESC}}', esc(desc)).replace('{{CANON}}', canon)
-                .replace('{{KEY}}', key).replace('{{HEAD_EXTRA}}', ORG_LD if key == 'index' else
+                .replace('{{KEY}}', key).replace('{{SCENE_JS}}', '<script src="assets/js/scene.js" defer></script>' if key == 'index' else '').replace('{{HEAD_EXTRA}}', ORG_LD if key == 'index' else
                          ('<meta name="robots" content="noindex">' if key == '404' else '')))
     with open(os.path.join(ROOT, out), 'w', encoding='utf-8') as f:
         f.write(html)
