@@ -1,0 +1,133 @@
+<section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact">
+        <div class="contact__info">
+          <h1 id="contact-title" class="h2">Tell us what you are building</h1>
+          <p class="contact__lead">Share a few details and a senior engineer will reply with next steps, a rough timeline and a budget range. No obligation.</p>
+
+          <ul class="contact__list">
+            <li>
+              <a class="contact__item glass" href="mailto:contact@webzo.co.in">
+                <span class="contact__ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></span>
+                <span><small>Email</small><strong>contact@webzo.co.in</strong></span>
+              </a>
+            </li>
+            <li>
+              <a class="contact__item glass" href="tel:+916353002399">
+                <span class="contact__ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+                <span><small>Phone</small><strong>+91 63530 02399</strong></span>
+              </a>
+            </li>
+            <li>
+              <a class="contact__item glass" href="https://wa.me/916353002399" target="_blank" rel="noopener">
+                <span class="contact__ic"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8A4 4 0 0 1 10.6 11l.8-1-1-2z"/></svg></span>
+                <span><small>WhatsApp</small><strong>+91 63530 02399</strong></span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="contact__facts">
+            <p><span class="pulse-dot" aria-hidden="true"></span><strong>Replies within 2 business hours</strong></p>
+            <p>Monday to Saturday, 9:00 AM to 6:00 PM IST</p>
+            <p>Fully remote team working with clients across India and worldwide</p>
+          </div>
+        </div>
+
+        <!--
+          ==========================================================
+          INQUIRY FORM  (delivers to contact@webzo.co.in via Web3Forms)
+          ==========================================================
+          1. Create a free access key at https://web3forms.com using contact@webzo.co.in
+          2. The key is already set in the hidden "access_key" input below (replace it if you ever rotate the key).
+          The key is safe to publish: it can only send mail to the address it was created for.
+
+          Alternative (FormSubmit.co): change the form action to
+            https://formsubmit.co/ajax/contact@webzo.co.in
+          and remove the access_key input. Confirm the activation email FormSubmit sends once.
+          main.js reads the action attribute, so no other change is needed.
+        -->
+        <form class="form glass" id="inquiry" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <!-- Web3Forms access key for contact@webzo.co.in (public by design; to change it, replace the value below) -->
+          <input type="hidden" name="access_key" value="9ca6fdd1-e88c-4248-963a-9227029188f9">
+          <input type="hidden" name="subject" value="New project inquiry from webzo.co.in">
+          <input type="hidden" name="from_name" value="WEBZO website">
+          <!-- Spam honeypot: real people never see or tick this. Web3Forms drops submissions where it is checked. -->
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="form__grid">
+            <div class="field">
+              <label for="f-name">Full name <span aria-hidden="true">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80">
+              <span class="field__err" id="f-name-err"></span>
+            </div>
+            <div class="field">
+              <label for="f-email">Work email <span aria-hidden="true">*</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120">
+              <span class="field__err" id="f-email-err"></span>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone number <span aria-hidden="true">*</span></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+91 98765 43210" maxlength="20">
+              <span class="field__err" id="f-phone-err"></span>
+            </div>
+            <div class="field">
+              <label for="f-company">Company name</label>
+              <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="100">
+              <span class="field__err"></span>
+            </div>
+            <div class="field">
+              <label for="f-service">Service needed <span aria-hidden="true">*</span></label>
+              <div class="select">
+                <select id="f-service" name="service" required>
+                  <option value="" selected disabled>Select a service</option>
+                  <option>Custom Web &amp; SaaS Development</option>
+                  <option>Mobile App Engineering (iOS &amp; Android)</option>
+                  <option>AI Automation &amp; Intelligent Systems</option>
+                  <option>Cloud Architecture &amp; DevOps</option>
+                  <option>UI/UX Product Design</option>
+                  <option>Cybersecurity &amp; Performance Optimization</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+              <span class="field__err" id="f-service-err"></span>
+            </div>
+            <div class="field">
+              <label for="f-budget">Budget range <span aria-hidden="true">*</span></label>
+              <div class="select">
+                <select id="f-budget" name="budget" required>
+                  <option value="" selected disabled>Select a range</option>
+                  <option>Under ₹50,000</option>
+                  <option>₹50,000 to ₹2 lakh</option>
+                  <option>₹2 lakh to ₹5 lakh</option>
+                  <option>₹5 lakh to ₹15 lakh</option>
+                  <option>Above ₹15 lakh</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+              <span class="field__err" id="f-budget-err"></span>
+            </div>
+            <div class="field field--full">
+              <label for="f-details">Project details <span aria-hidden="true">*</span></label>
+              <textarea id="f-details" name="message" rows="5" required minlength="20" maxlength="4000" placeholder="What are you building, who is it for, and when do you need it?"></textarea>
+              <span class="field__err" id="f-details-err"></span>
+            </div>
+          </div>
+
+          <div class="form__foot">
+            <button class="btn btn--primary btn--lg form__submit" type="submit">
+              <span class="btn__label">Send inquiry</span>
+              <span class="btn__loader" aria-hidden="true"><i></i></span>
+            </button>
+            <p class="form__note">By sending this form you agree to our <a class="link" href="privacy.html">privacy policy</a>.</p>
+          </div>
+          <p class="form__status" role="status" aria-live="polite"></p>
+
+          <!-- Success state (shown after a successful submission) -->
+          <div class="form__success" hidden>
+            <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="none" stroke="#00D8E8" stroke-width="3"/><circle cx="28" cy="31" r="6" fill="#00D8E8"/><path d="m28 42 9 9 17-19" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Thank you, we have your inquiry</h3>
+            <p data-success-msg>A WEBZO engineer will reply to your email within 2 business hours. For anything urgent, message us on WhatsApp.</p>
+            <button type="button" class="btn btn--ghost" data-reset-form>Send another inquiry</button>
+          </div>
+        </form>
+      </div>
+    </section>

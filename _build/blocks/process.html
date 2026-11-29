@@ -1,0 +1,29 @@
+<section class="section" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="process-title">A four-step process with no surprises</h2>
+          <p>Select a step to see what happens and what you receive at the end of it.</p>
+        </div>
+
+        <div class="timeline" data-timeline style="--progress:0">
+          <div class="timeline__track" aria-hidden="true"><i></i></div>
+          <ol class="timeline__steps" role="tablist" aria-label="Development process">
+            <li><button role="tab" aria-selected="true" aria-controls="step-panel" data-step="0"><b>01</b><span>Discovery &amp; Architecture</span></button></li>
+            <li><button role="tab" aria-selected="false" aria-controls="step-panel" data-step="1" tabindex="-1"><b>02</b><span>UI/UX Prototyping</span></button></li>
+            <li><button role="tab" aria-selected="false" aria-controls="step-panel" data-step="2" tabindex="-1"><b>03</b><span>Agile Engineering</span></button></li>
+            <li><button role="tab" aria-selected="false" aria-controls="step-panel" data-step="3" tabindex="-1"><b>04</b><span>Deployment &amp; Scaling</span></button></li>
+          </ol>
+          <div class="timeline__panel glass" id="step-panel" role="tabpanel" aria-live="polite">
+            <div class="timeline__text">
+              <h3 data-step-title>Discovery &amp; Architecture</h3>
+              <p data-step-desc></p>
+            </div>
+            <div class="timeline__meta">
+              <span class="timeline__label">You receive</span>
+              <ul class="checks" data-step-list></ul>
+              <span class="timeline__time" data-step-time></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
