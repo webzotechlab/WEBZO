@@ -23,11 +23,19 @@
   const conn = navigator.connection || {};
   if (mq('(prefers-reduced-motion: reduce)') || conn.saveData || (navigator.deviceMemory && navigator.deviceMemory <= 2)) return;
 
+  const params = new URLSearchParams(location.search);
+  const posterMode = params.has('scene-t'); // used only to render the still images
+
+  const init = () => {
   const canvas = document.createElement('canvas');
   canvas.className = 'scene__canvas';
   canvas.setAttribute('aria-hidden', 'true');
   const gl = canvas.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'low-power', preserveDrawingBuffer: false });
   if (!gl) return;
+  // Software renderers (no GPU) would stutter: keep the still image instead.
+  const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+  const renderer = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : '';
+  if (!posterMode && /swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer)) return;
 
   const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   const FS = `
@@ -133,11 +141,17 @@ void main(){
   col*=1.-.12*dot(uv*.7,uv*.7);
   gl_FragColor=vec4(pow(col,vec3(.98)),1.);
 }`;
-  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(s)); return null; } return s; };
+  // Compile without blocking the main thread where the browser supports it.
+  const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return x; };
   const vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
-  if (!vs || !fs) return;
   const prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  const par = gl.getExtension('KHR_parallel_shader_compile');
+  const whenReady = (cb) => {
+    if (par && !gl.getProgramParameter(prog, par.COMPLETION_STATUS_KHR)) { requestAnimationFrame(() => whenReady(cb)); return; }
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn(gl.getShaderInfoLog(fs)); return; }
+    cb();
+  };
+  whenReady(() => {
   gl.useProgram(prog);
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -146,9 +160,8 @@ void main(){
   const uRes = U('uRes'), uT = U('uT'), uLook = U('uLook'), uRing = U('uRing'), uHor = U('uHor');
 
   // Render scale relative to CSS pixels (never device pixels): the scene is soft by nature.
-  const params = new URLSearchParams(location.search);
   let scale = parseFloat(params.get('scene-scale')) || (window.innerWidth < 700 ? 0.5 : 0.62);
-  const fixedT = params.has('scene-t') ? parseFloat(params.get('scene-t')) : null; // used to render the still images
+  const fixedT = posterMode ? parseFloat(params.get('scene-t')) : null; // used to render the still images
   let w = 0, h = 0;
   const resize = () => {
     const r = host.getBoundingClientRect();
@@ -156,7 +169,7 @@ void main(){
     canvas.width = w; canvas.height = h;
     gl.viewport(0, 0, w, h);
     gl.uniform2f(uRes, w, h);
-    gl.uniform1f(uHor, parseFloat(params.get('scene-horizon')) || 0.24);
+    gl.uniform1f(uHor, parseFloat(params.get('scene-horizon')) || 0.34);
     // Logo floats to the right on wide layouts, centred-high on tall (mobile) ones.
     const aspect = r.width / r.height;
     if (params.has('scene-noring')) gl.uniform3f(uRing, 0, -50, 14);
@@ -209,4 +222,10 @@ void main(){
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); cancelAnimationFrame(raf); host.classList.remove('is-live'); });
   // Start after the page has painted so the scene never delays first render.
   requestAnimationFrame(() => setTimeout(start, 60));
+  });
+  };
+  // Start only once the page has loaded and the browser is idle, so the scene never
+  // competes with first paint or input.
+  const later = () => (window.requestIdleCallback ? requestIdleCallback(init, { timeout: 2500 }) : setTimeout(init, 300));
+  if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
 })();

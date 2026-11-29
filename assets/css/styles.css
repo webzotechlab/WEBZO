@@ -725,6 +725,66 @@ main { padding-bottom: clamp(56px, 7vw, 100px); }
   .page-index .metrics { padding: 0 12px 14px; }
 }
 
+
+/* ---------- 23. Section motion ----------
+   All driven by the .is-in class from the scroll reveal (main.js 4g / 5b).
+   Individual transform properties (translate, scale, rotate) keep hover transforms free. */
+/* Headline words */
+.words .w { display: inline-block; opacity: 0; translate: 0 .45em; transition: opacity .7s var(--ease), translate .7s var(--ease); transition-delay: calc(var(--i) * 55ms); }
+.words.is-in .w { opacity: 1; translate: none; }
+/* Accent line under section headings draws in */
+.section__head h2::after { content: ""; display: block; width: 56px; height: 3px; margin-top: 16px; border-radius: 3px; background: linear-gradient(90deg, var(--cyan), rgba(0, 216, 232, .2)); transform-origin: left; }
+.reveal-on .section__head.reveal h2::after { scale: 0 1; transition: scale .9s var(--ease) .25s; }
+.reveal-on .section__head.reveal.is-in h2::after { scale: 1 1; }
+/* Card icons pop and turn in */
+.reveal-on .reveal .card__icon { opacity: 0; scale: .6; rotate: -14deg; transition: opacity .6s var(--ease), scale .7s var(--ease), rotate .7s var(--ease); transition-delay: calc(var(--rd, 0) * 70ms + .2s); }
+.reveal-on .reveal.is-in .card__icon { opacity: 1; scale: 1; rotate: none; }
+.card:hover .card__icon { animation: bob 1.6s ease-in-out infinite; }
+/* Dashboard bars grow */
+.reveal-on .bento__a.reveal .mock__chart u { scale: 1 0; transform-origin: bottom; transition: scale 1s var(--ease), transform .8s var(--ease); }
+.reveal-on .bento__a.reveal.is-in .mock__chart u { scale: 1 1; }
+.mock__chart u:nth-child(2) { transition-delay: .06s; } .mock__chart u:nth-child(3) { transition-delay: .12s; } .mock__chart u:nth-child(4) { transition-delay: .18s; }
+.mock__chart u:nth-child(5) { transition-delay: .24s; } .mock__chart u:nth-child(6) { transition-delay: .3s; } .mock__chart u:nth-child(7) { transition-delay: .36s; } .mock__chart u:nth-child(8) { transition-delay: .42s; }
+/* Process steps: number pops, connector draws */
+.reveal-on .steps__item.reveal b { scale: .4; opacity: 0; transition: scale .7s cubic-bezier(.34, 1.56, .64, 1), opacity .4s; transition-delay: calc(var(--rd, 0) * 90ms + .15s); }
+.reveal-on .steps__item.reveal.is-in b { scale: 1; opacity: 1; }
+.steps__item:not(:last-child)::after { transform-origin: left; }
+.reveal-on .steps__item.reveal:not(:last-child)::after { scale: 0 1; transition: scale .6s var(--ease); transition-delay: calc(var(--rd, 0) * 90ms + .5s); }
+.reveal-on .steps__item.reveal.is-in:not(:last-child)::after { scale: 1 1; }
+/* Sprint rhythm: top bar draws across */
+.rhythm li { position: relative; border-top: 1px solid var(--line-soft); overflow: hidden; }
+.rhythm li::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--cyan), #00B5C4); transform-origin: left; }
+.reveal-on .rhythm li.reveal::before { scale: 0 1; transition: scale .9s var(--ease); transition-delay: calc(var(--rd, 0) * 110ms + .2s); }
+.reveal-on .rhythm li.reveal.is-in::before { scale: 1 1; }
+/* Service rows: text and panel slide in from opposite sides */
+.reveal-on .svc.reveal { translate: none; }
+.reveal-on .svc.reveal .svc__text { opacity: 0; translate: -36px 0; transition: opacity .8s var(--ease), translate .9s var(--ease); }
+.reveal-on .svc.reveal .svc__panel { opacity: 0; translate: 36px 0; transition: opacity .8s var(--ease) .12s, translate .9s var(--ease) .12s; }
+.reveal-on .svc--rev.reveal .svc__text { translate: 36px 0; }
+.reveal-on .svc--rev.reveal .svc__panel { translate: -36px 0; }
+.reveal-on .svc.reveal.is-in .svc__text, .reveal-on .svc.reveal.is-in .svc__panel { opacity: 1; translate: none; }
+.reveal-on .svc.reveal .checks li { opacity: 0; translate: 0 10px; transition: opacity .5s, translate .6s var(--ease); }
+.reveal-on .svc.reveal.is-in .checks li { opacity: 1; translate: none; }
+.svc .checks li:nth-child(1) { transition-delay: .35s; } .svc .checks li:nth-child(2) { transition-delay: .45s; } .svc .checks li:nth-child(3) { transition-delay: .55s; }
+.svc__num { transition: translate 1.2s var(--ease); }
+.reveal-on .svc.reveal .svc__num { translate: 0 30px; }
+.reveal-on .svc.reveal.is-in .svc__num { translate: none; }
+/* Concept and case art floats gently */
+.case__art svg, .concept__art svg, .cm__art svg { animation: float 8s ease-in-out infinite; }
+/* Tab panels: checklist and art ease in */
+.tabs__panel .panel-art { animation: rise .7s var(--ease) both .1s; }
+/* FAQ answers slide open */
+.faq details[open] p { animation: panel-in .45s var(--ease); }
+/* Home hero copy arrives in sequence */
+.hero__kicker, .hero__sub, .hero__ctas, .metrics, .float-card { animation: rise .9s var(--ease) both; }
+.hero__kicker { animation-delay: .05s; } .hero__sub { animation-delay: .45s; } .hero__ctas { animation-delay: .6s; } .metrics { animation-delay: .75s; }
+.float-card.fc-1 { animation: rise .9s var(--ease) .8s both, float 7s ease-in-out 1.7s infinite; }
+.float-card.fc-2 { animation: rise .9s var(--ease) 1s both, float 8s ease-in-out 1.9s infinite; }
+.float-card.fc-3 { animation: rise .9s var(--ease) 1.2s both, float 9s ease-in-out 2.1s infinite; }
+/* Contact rows and facts */
+.reveal-on .contact__item.reveal { translate: -24px 0; }
+@keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+
 /* ---------- 19. Accessibility: reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -752,3 +812,12 @@ main { padding-bottom: clamp(56px, 7vw, 100px); }
   .scene { background-image: url("../img/scene-hero-m.webp"); background-position: center bottom; }
   .scape__photo { background-position: 30% 80%; }
 }
+/* Lighter content: let short sections size to their content */
+.cases { min-height: 0; }
+.tabs__panels { min-height: 220px; }
+.timeline__panel { min-height: 0; }
+/* Shorter hero headline: two even lines in both the web font and its fallback (no reflow when Syne loads). */
+.hero__title { max-width: none; font-size: clamp(2.2rem, 1rem + 3.3vw, 3.9rem); }
+@media (min-width: 1025px) { .hero__title { font-size: clamp(2.6rem, .6rem + 3.6vw, 3.9rem); } }
+.hero__title { font-size: clamp(2rem, .9rem + 3.1vw, 3.6rem); }
+@media (min-width: 1025px) { .hero__title { font-size: clamp(2.4rem, .9rem + 2.9vw, 3.6rem); } }

@@ -65,7 +65,6 @@
           <h3>${esc(cs.title)}</h3>
           <div class="case__metric"><strong>${esc(cs.metric)}</strong><span>${esc(cs.metricLabel)}</span></div>
           <p>${esc(cs.summary)}</p>
-          <ul class="tags">${cs.stack.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
           <button class="case__btn" type="button" data-case="${i}" aria-haspopup="dialog">View case study ${arrow}</button>
         </div>
       </article>`).join('');
@@ -124,9 +123,14 @@
   // 4a. Split-text headline (React Bits "SplitText"/"BlurText" idea; opacity + transform only, no filter).
   const splitEl = $('.blur-text');
   if (splitEl && !reduceMotion) {
-    const words = splitEl.textContent.trim().split(/\s+/);
-    splitEl.setAttribute('aria-label', splitEl.textContent.trim());
-    splitEl.innerHTML = words.map((w, i) => `<span class="word" aria-hidden="true" style="--i:${i}">${esc(w)}</span>`).join(' ');
+    // Keeps <br> line breaks and non-breaking spaces so the lines never reflow.
+    const parts = []; let n = 0;
+    splitEl.childNodes.forEach((node) => {
+      if (node.nodeName === 'BR') { parts.push('<br>'); return; }
+      node.textContent.split(/[ \n\t]+/).filter(Boolean).forEach((w) => parts.push(`<span class="word" aria-hidden="true" style="--i:${n++}">${esc(w)}</span>`));
+    });
+    splitEl.setAttribute('aria-label', splitEl.textContent.replace(/\s+/g, ' ').trim());
+    splitEl.innerHTML = parts.join(' ');
     splitEl.classList.add('split-ready');
   }
 
@@ -301,6 +305,52 @@
     });
     show(0);
     panel.classList.remove('is-swapping');
+  }
+
+  /* ---------- 5b. More motion (transform / opacity only; skipped for reduced motion) ---------- */
+  if (!reduceMotion) {
+    // Headlines rise in word by word when they scroll into view.
+    const heads = $$('.section__head h2, h2.h2, .page-hero h1, .cta h2, .contact__info h1').filter((h) => !h.children.length);
+    heads.forEach((h) => {
+      const txt = h.textContent.trim();
+      h.setAttribute('aria-label', txt);
+      h.innerHTML = txt.split(/\s+/).map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}">${esc(w)}</span>`).join(' ');
+      h.classList.add('words');
+    });
+    if ('IntersectionObserver' in window) {
+      const wio = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); wio.unobserve(e.target); } }), { threshold: 0.2 });
+      heads.forEach((h) => wio.observe(h));
+    } else heads.forEach((h) => h.classList.add('is-in'));
+
+    // Cards lean toward the pointer in 3D.
+    if (finePointer) {
+      $$('.card, .steps__item, .rhythm li, .contact__item').forEach((c) => {
+        let r = 0;
+        c.addEventListener('pointermove', (e) => {
+          const b = c.getBoundingClientRect();
+          const x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
+          cancelAnimationFrame(r);
+          r = requestAnimationFrame(() => { c.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-4px)`; });
+        });
+        c.addEventListener('pointerleave', () => { cancelAnimationFrame(r); c.style.transform = ''; });
+      });
+    }
+
+    // Tabs and the process timeline play through on their own while in view,
+    // pause on hover, and stop for good once the visitor clicks or uses the keyboard.
+    const autoplay = (root, getBtns, ms) => {
+      let timer = 0, stopped = false;
+      const tick = () => { const b = getBtns(); const i = b.findIndex((x) => x.getAttribute('aria-selected') === 'true'); b[(i + 1) % b.length].click(); };
+      const run = () => { clearInterval(timer); if (!stopped) timer = setInterval(tick, ms); };
+      const stop = () => { stopped = true; clearInterval(timer); };
+      root.addEventListener('pointerdown', stop);
+      root.addEventListener('keydown', stop);
+      root.addEventListener('pointerenter', () => clearInterval(timer));
+      root.addEventListener('pointerleave', run);
+      new IntersectionObserver((en) => { if (en[0].isIntersecting) run(); else clearInterval(timer); }, { threshold: 0.4 }).observe(root);
+    };
+    $$('[data-tabs]').forEach((r) => autoplay(r, () => $$('[role="tab"]', r), 5000));
+    if (tl) autoplay(tl, () => $$('[data-step]', tl), 4500);
   }
 
   /* ---------- 6. Modals ---------- */
