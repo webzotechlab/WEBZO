@@ -49,7 +49,7 @@ def expand(text):
                       if os.path.exists(os.path.join(blocks_dir, m.group(1) + '.html')) else m.group(0), text)
     return text
 
-layout = read('layout.html')
+layout = expand(read('layout.html'))
 for key, (out, canon, title, desc) in PAGES.items():
     nav = '\n'.join(f'        <a href="{href}"' + (' class="is-active" aria-current="page"' if k == key else '') + f'>{label}</a>'
                     for k, href, label in NAV)

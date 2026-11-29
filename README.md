@@ -21,7 +21,7 @@ website/
 ├── assets/css/styles.css     design tokens, layout, animations, breakpoints
 ├── assets/js/site-content.js EDIT ME: hero figures, process steps, concept projects
 ├── assets/js/main.js         menu, tabs, timeline, modals, form, animations
-├── assets/img/               logo, wordmark, favicons, social preview image
+├── assets/img/               logo (navy + white versions), wordmark, favicons, social preview image
 ├── _build/                   source for the pages (see "Editing" below)
 ├── robots.txt, sitemap.xml
 └── netlify.toml, vercel.json optional hosting config
@@ -46,7 +46,8 @@ When you complete real client work, add it to `caseStudies` in `assets/js/site-c
 ## Editing
 
 - **Hero figures, process steps, concept projects:** `assets/js/site-content.js`. No rebuild needed.
-- **Colours and fonts:** tokens at the top of `assets/css/styles.css`.
+- **Colours and fonts:** tokens at the top of `assets/css/styles.css` (light theme: off-white `#F6F8FB`, navy ink `#111419`, logo cyan `#00D8E8`, text-safe teal `#0A7F8C`).
+- **Illustration ("data dunes" landscape):** `_build/blocks/scape.html` (home hero), `scape_short.html` (inner page heroes), `footer_waves.html` and `cta_waves.html`. They are inline SVG layers; styles are in section 21 of `styles.css` and the scroll/pointer parallax is section 4f of `main.js`.
 - **Page text, navbar, footer:** the shared header and footer live in `_build/layout.html`, each page's content in `_build/pages/`, and shared sections in `_build/blocks/`. After editing, run:
   ```
   python3 _build/build.py

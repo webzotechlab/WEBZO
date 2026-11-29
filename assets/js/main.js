@@ -46,11 +46,11 @@
       // conversion: rising bars + orbit
       '<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><g fill="#00D8E8">' +
         [30, 48, 40, 64, 58, 86, 104].map((h, k) => `<rect x="${40 + k * 34}" y="${130 - h}" width="20" height="${h}" rx="4" fill-opacity="${0.25 + k * 0.1}"/>`).join('') +
-        '</g><path d="M40 112 C120 100 180 80 300 30" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 6" stroke-opacity=".6"/><circle cx="300" cy="30" r="7" fill="#fff"/><circle cx="330" cy="72" r="42" fill="none" stroke="#00D8E8" stroke-opacity=".5"/></svg>',
+        '</g><path d="M40 112 C120 100 180 80 300 30" fill="none" stroke="#111419" stroke-width="2" stroke-dasharray="4 6" stroke-opacity=".6"/><circle cx="300" cy="30" r="7" fill="#111419"/><circle cx="330" cy="72" r="42" fill="none" stroke="#00D8E8" stroke-opacity=".5"/></svg>',
       // global: globe rings + nodes
-      '<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#00D8E8" stroke-opacity=".45"><circle cx="200" cy="80" r="62"/><ellipse cx="200" cy="80" rx="62" ry="22"/><ellipse cx="200" cy="80" rx="26" ry="62"/></g><g fill="#fff"><circle cx="160" cy="58" r="4"/><circle cx="238" cy="96" r="4"/><circle cx="214" cy="38" r="4"/></g><path d="M160 58 Q200 20 214 38 M214 38 Q260 60 238 96" fill="none" stroke="#00D8E8" stroke-width="2"/><circle cx="96" cy="40" r="10" fill="#00D8E8" fill-opacity=".25"/><circle cx="318" cy="118" r="14" fill="#00D8E8" fill-opacity=".18"/></svg>',
+      '<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#00D8E8" stroke-opacity=".45"><circle cx="200" cy="80" r="62"/><ellipse cx="200" cy="80" rx="62" ry="22"/><ellipse cx="200" cy="80" rx="26" ry="62"/></g><g fill="#111419"><circle cx="160" cy="58" r="4"/><circle cx="238" cy="96" r="4"/><circle cx="214" cy="38" r="4"/></g><path d="M160 58 Q200 20 214 38 M214 38 Q260 60 238 96" fill="none" stroke="#00D8E8" stroke-width="2"/><circle cx="96" cy="40" r="10" fill="#00D8E8" fill-opacity=".25"/><circle cx="318" cy="118" r="14" fill="#00D8E8" fill-opacity=".18"/></svg>',
       // AI: document + node network
-      '<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><rect x="70" y="26" width="84" height="104" rx="8" fill="#151A1E" stroke="#94A3B8" stroke-opacity=".4"/><g stroke="#94A3B8" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"><path d="M86 50h52M86 66h40M86 82h52M86 98h30"/></g><g stroke="#00D8E8" stroke-opacity=".6" fill="none"><path d="M154 78 L230 50 L300 78 L230 108 Z M230 50 L230 108 M300 78 L350 60"/></g><g fill="#00D8E8"><circle cx="230" cy="50" r="6"/><circle cx="230" cy="108" r="6"/><circle cx="300" cy="78" r="9"/></g><circle cx="350" cy="60" r="5" fill="#fff"/></svg>'
+      '<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><rect x="70" y="26" width="84" height="104" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-opacity=".4"/><g stroke="#94A3B8" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"><path d="M86 50h52M86 66h40M86 82h52M86 98h30"/></g><g stroke="#00D8E8" stroke-opacity=".6" fill="none"><path d="M154 78 L230 50 L300 78 L230 108 Z M230 50 L230 108 M300 78 L350 60"/></g><g fill="#00D8E8"><circle cx="230" cy="50" r="6"/><circle cx="230" cy="108" r="6"/><circle cx="300" cy="78" r="9"/></g><circle cx="350" cy="60" r="5" fill="#111419"/></svg>'
     ];
     return arts[i % arts.length];
   };
@@ -189,6 +189,46 @@
       glow.classList.add('is-on');
     }, { passive: true });
     document.addEventListener('pointerleave', () => glow.classList.remove('is-on'));
+  }
+
+  // 4f. Landscape parallax: each [data-depth] layer of the hero illustration shifts with
+  //     scroll (and a little with the pointer). One rAF per frame, transform only, and it
+  //     stops working once the hero has scrolled out of view.
+  const depthLayers = $$('.scape [data-depth]');
+  if (depthLayers.length && !reduceMotion) {
+    const scapeHost = depthLayers[0].closest('.hero, .page-hero') || document.body;
+    let px = 0, raf = 0;
+    const paint = () => {
+      raf = 0;
+      const y = window.scrollY;
+      if (y > scapeHost.offsetHeight + 200) return;
+      depthLayers.forEach((l) => {
+        const d = parseFloat(l.dataset.depth) || 0;
+        l.style.transform = `translate3d(${(px * d * -40).toFixed(1)}px, ${(y * d).toFixed(1)}px, 0)`;
+      });
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    window.addEventListener('scroll', queue, { passive: true });
+    if (finePointer) {
+      window.addEventListener('pointermove', (e) => { px = (e.clientX / window.innerWidth) * 2 - 1; queue(); }, { passive: true });
+    }
+    paint();
+  }
+
+  // 4g. Gentle scroll reveal for cards and section headings (opacity + translate only).
+  //     Content is only hidden once JS is running and IntersectionObserver exists.
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const targets = $$('.section__head, .card, .steps__item, .rhythm li, .faq details, .concept, .svc, .cta, .tabs, .timeline, .contact__item, .facts div');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    targets.forEach((el) => {
+      const sibs = Array.from(el.parentElement.children).filter((c) => targets.includes(c));
+      el.style.setProperty('--rd', Math.min(sibs.indexOf(el), 5));
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+    document.documentElement.classList.add('reveal-on');
   }
 
   /* ---------- 5. Tabs + timeline ---------- */
