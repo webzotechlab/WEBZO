@@ -15,9 +15,10 @@ SITE = 'https://webzo.co.in'
 SITE_NAME = 'Webzo Tech Lab'          # what Google should show as the site name
 BRAND = 'WEBZO'                       # short brand, used as alternateName
 LASTMOD = datetime.date.today().isoformat()
-# Official profiles (LinkedIn, Instagram, X, Google Business Profile, Clutch...).
-# Add the real URLs here once they exist; they go into the Organization "sameAs".
-SAME_AS = ['https://github.com/webzotechlab']
+# Official profiles; they go into the Organization "sameAs". Keep in step with blocks/socials.html.
+# Add the Google Business Profile (maps) link here once it is verified.
+SAME_AS = ['https://www.linkedin.com/company/webzo-tech-lab', 'https://www.instagram.com/webzo.co.in',
+           'https://x.com/WebzoTechLab', 'https://github.com/webzotechlab']
 
 PAGES = {  # key: (output file, canonical path, <title>, meta description, breadcrumb label, schema.org page type)
     'index':    ('index.html', '', 'Webzo Tech Lab | Custom Software, Web & App Development, India',

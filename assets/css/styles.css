@@ -823,3 +823,14 @@ main { padding-bottom: clamp(56px, 7vw, 100px); }
 @media (min-width: 1025px) { .hero__title { font-size: clamp(2.6rem, .6rem + 3.6vw, 3.9rem); } }
 .hero__title { font-size: clamp(2rem, .9rem + 3.1vw, 3.6rem); }
 @media (min-width: 1025px) { .hero__title { font-size: clamp(2.4rem, .9rem + 2.9vw, 3.6rem); } }
+
+/* Social profile links (footer + contact page) */
+.socials { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+.socials a { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; color: var(--ink-2);
+  background: var(--surface); border: 1px solid var(--line-soft); box-shadow: var(--shadow);
+  transition: color .2s, border-color .2s, transform .2s var(--ease); }
+.socials a:hover, .socials a:focus-visible { color: var(--teal); border-color: var(--line); transform: translateY(-2px); }
+.socials svg { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+.contact__follow { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+.contact__follow .socials { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .socials a { transition: none; } .socials a:hover { transform: none; } }
