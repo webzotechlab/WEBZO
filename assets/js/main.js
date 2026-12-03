@@ -393,7 +393,7 @@
       <div class="cm__results">${cs.results.map(([v, l]) => `<div><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join('')}</div>
       <ul class="tags">${cs.stack.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
       ${cs.concept ? '<p class="cm__note">Concept project: a demonstration of how we would approach this problem. Figures are design targets, not results from a past client.</p>' : ''}
-      <div style="margin-top:24px"><a class="btn btn--primary" href="contact.html#inquiry" data-close>Discuss a similar project ${arrow}</a></div>`;
+      <div style="margin-top:24px"><a class="btn btn--primary" href="/contact#inquiry" data-close>Discuss a similar project ${arrow}</a></div>`;
     openModal(caseModal);
   });
 

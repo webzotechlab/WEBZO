@@ -155,6 +155,16 @@ def expand(text):
                       if os.path.exists(os.path.join(blocks_dir, m.group(1) + '.html')) else m.group(0), text)
     return text
 
+PAGE_FILES = {v[0]: v[1] for k, v in PAGES.items() if k != '404'}
+
+def clean_links(html):
+    # Link to the same clean URLs as the canonical tags and sitemap (/about, not about.html), so Google
+    # does not crawl .html duplicates and report them as "Alternate page with proper canonical tag".
+    def sub(m):
+        path = PAGE_FILES.get(m.group(2))
+        return m.group(0) if path is None else f'{m.group(1)}"/{path}{m.group(3) or ""}"'
+    return re.sub(r'(href=)"([a-z0-9-]+\.html)(#[^"]*)?"', sub, html)
+
 layout = expand(read('layout.html'))
 for key, (out, canon, title, desc, label, ptype) in PAGES.items():
     nav = '\n'.join(f'        <a href="{href}"' + (' class="is-active" aria-current="page"' if k == key else '') + f'>{label}</a>'
@@ -167,12 +177,16 @@ for key, (out, canon, title, desc, label, ptype) in PAGES.items():
         head.append('<link rel="preload" as="image" href="assets/img/scene-hero-m.webp" type="image/webp" media="(max-width: 700px)" fetchpriority="high">')
     if key == '404':  # served at any missing URL, so resolve relative links from the site root
         head = ['<base href="/">', '<meta name="robots" content="noindex, follow">']
+        # no canonical / og:url here: a canonical would invite Google to crawl /404 as if it were a real page
+        html = re.sub(r'\n\s*<link rel="canonical"[^>]*>', '', html)
+        html = re.sub(r'\n\s*<meta property="og:url"[^>]*>', '', html)
     else:
         head.append('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">')
     html = (html.replace('{{TITLE}}', esc(title)).replace('{{DESC}}', esc(desc)).replace('{{CANON}}', canon)
                 .replace('{{CRUMBS}}', crumbs_html(key)).replace('{{SITE_NAME}}', SITE_NAME)
                 .replace('{{KEY}}', key).replace('{{SCENE_JS}}', '<script src="assets/js/scene.js" defer></script>' if key == 'index' else '')
                 .replace('{{HEAD_EXTRA}}', '\n  '.join(h for h in head if h)))
+    html = clean_links(html)
     with open(os.path.join(ROOT, out), 'w', encoding='utf-8') as f:
         f.write(html)
     print('built', out)
